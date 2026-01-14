@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños</title>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap');
+
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: radial-gradient(circle at center, #5a0d0d, #240000);
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    /* Animación corazones */
+    .heart {
+        position: fixed;
+        top: -10px;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 18px;
+        animation: fall linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .header {
+        text-align: center;
+        padding: 100px 20px 40px;
+        font-family: 'Playfair Display', serif;
+        font-size: 46px;
+        color: #f8e9b9;
+        text-shadow: 0 0 8px rgba(255,255,200,0.8);
+    }
+
+    .cards {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+
+    .card {
+        width: 260px;
+        background: rgba(60, 0, 0, 0.6);
+        border: 1px solid rgba(255, 100, 100, 0.5);
+        border-radius: 8px;
+        padding: 20px;
+        backdrop-filter: blur(4px);
+        box-shadow: 0 0 10px rgba(255, 80, 80, 0.4);
+        text-align: center;
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    .button-container {
+        display: flex;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .gold-btn {
+        padding: 14px 28px;
+        background: linear-gradient(90deg, #ffd37a, #ffb300);
+        color: #422900;
+        font-weight: 600;
+        border-radius: 30px;
+        box-shadow: 0 0 15px rgba(255, 200, 80, 0.8);
+        cursor: pointer;
+        border: none;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .gold-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 22px rgba(255, 200, 80, 1);
+    }
+
+    .music-icon {
+        position: fixed;
+        right: 30px;
+        bottom: 20px;
+        font-size: 24px;
+        cursor: pointer;
+        color: #ffd37a;
+        text-shadow: 0 0 8px rgba(255,255,200,0.9);
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Título -->
+<div class="header">Feliz cumpleaños, Ale ✨</div>
+
+<!-- Tarjetas -->
+<div class="cards">
+    <div class="card">Eres magia hecha persona ✨</div>
+    <div class="card">Te deseo un año lleno de alegría ❤️ y amor.</div>
+    <div class="card">Que cada día celebres lo increíble que eres 💫</div>
+    <div class="card">Tu luz hace brillar nuestras vidas ❤️</div>
+</div>
+
+<!-- Botón -->
+<div class="button-container">
+    <button class="gold-btn">🎁 Ver nuestro video especial</button>
+</div>
+
+<!-- Icono Música -->
+<div class="music-icon">🎵</div>
+
+<!-- Script corazones -->
+<script>
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
